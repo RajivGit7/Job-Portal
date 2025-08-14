@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Candidate Dashboard</h2>
+
+<h3>Your Applications</h3>
+<ul>
+    {% for app in applications %}
+        <li>Job ID: {{ app.job_id }} - Resume: {{ app.resume_file }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

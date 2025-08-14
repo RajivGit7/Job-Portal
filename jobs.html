@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Jobs</h2>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Search jobs..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+<ul>
+    {% for job in jobs %}
+        <li>
+            {{ job.title }} at {{ job.company }} - 
+            <a href="{{ url_for('job_detail', job_id=job._id) }}">View</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

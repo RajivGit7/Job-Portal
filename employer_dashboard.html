@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Employer Dashboard</h2>
+
+<h3>Post a Job</h3>
+<form method="post">
+    Title: <input type="text" name="title" required><br>
+    Company: <input type="text" name="company" required><br>
+    Description:<br>
+    <textarea name="description" required></textarea><br>
+    <button type="submit">Post Job</button>
+</form>
+
+<h3>Your Posted Jobs & Applications</h3>
+{% for job in posted_jobs %}
+    <h4>{{ job.title }} at {{ job.company }}</h4>
+    <p>{{ job.description }}</p>
+    <h5>Applications:</h5>
+    <ul>
+        {% for app in apps_by_job[job._id] %}
+            <li>Candidate ID: {{ app.candidate_id }} - Resume: {{ app.resume_file }}</li>
+        {% else %}
+            <li>No applications yet.</li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+{% endblock %}
